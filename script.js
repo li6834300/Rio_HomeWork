@@ -35,11 +35,15 @@ class ScheduleApp {
             },
             netherlands: {
                 reading: false,
+                'reading-progress': '',
                 nieuwsbegrip: false,
+                'nieuwsbegrip-progress': '',
                 staal: false,
                 'staal-progress': '',
                 'spelling-new': false,
-                'spelling-review': false
+                'spelling-new-progress': '',
+                'spelling-review': false,
+                'spelling-review-progress': ''
             },
             math: {
                 practice: false,
@@ -402,7 +406,11 @@ class ScheduleApp {
         let chineseStats = { words: 0, reading: 0, test: 0, total: 0 };
         // Netherlands
         let netherlandsStats = { reading: 0, nieuwsbegrip: 0, staal: 0, spelling: 0, total: 0 };
+        let readingNotes = [];
+        let nieuwsbegripNotes = [];
         let staalNotes = [];
+        let spellingNewNotes = [];
+        let spellingReviewNotes = [];
         // Math
         let mathStats = { practice: 0, total: 0 };
         let mathNotes = [];
@@ -425,8 +433,21 @@ class ScheduleApp {
                 if (dayData.netherlands['spelling-new'] && dayData.netherlands['spelling-review']) netherlandsStats.spelling++;
                 netherlandsStats.total += this.getExpectedTasks(date).netherlands;
 
+                // Collect all Nederlands progress notes
+                if (dayData.netherlands['reading-progress']) {
+                    readingNotes.push({ date, note: dayData.netherlands['reading-progress'] });
+                }
+                if (dayData.netherlands['nieuwsbegrip-progress']) {
+                    nieuwsbegripNotes.push({ date, note: dayData.netherlands['nieuwsbegrip-progress'] });
+                }
                 if (dayData.netherlands['staal-progress']) {
                     staalNotes.push({ date, note: dayData.netherlands['staal-progress'] });
+                }
+                if (dayData.netherlands['spelling-new-progress']) {
+                    spellingNewNotes.push({ date, note: dayData.netherlands['spelling-new-progress'] });
+                }
+                if (dayData.netherlands['spelling-review-progress']) {
+                    spellingReviewNotes.push({ date, note: dayData.netherlands['spelling-review-progress'] });
                 }
 
                 // Math
@@ -466,11 +487,35 @@ class ScheduleApp {
             </ul>
         `;
 
+        // Reading notes
+        let readingNotesHTML = readingNotes.length > 0
+            ? readingNotes.map(n => `<div class="note-item"><strong>${n.date}:</strong> ${n.note}</div>`).join('')
+            : '<p>No progress notes yet.</p>';
+        document.getElementById('readingNotes').innerHTML = readingNotesHTML;
+
+        // Nieuwsbegrip notes
+        let nieuwsbegripNotesHTML = nieuwsbegripNotes.length > 0
+            ? nieuwsbegripNotes.map(n => `<div class="note-item"><strong>${n.date}:</strong> ${n.note}</div>`).join('')
+            : '<p>No progress notes yet.</p>';
+        document.getElementById('nieuwsbegripNotes').innerHTML = nieuwsbegripNotesHTML;
+
         // Staal notes
         let staalNotesHTML = staalNotes.length > 0
             ? staalNotes.map(n => `<div class="note-item"><strong>${n.date}:</strong> ${n.note}</div>`).join('')
             : '<p>No progress notes yet.</p>';
         document.getElementById('staalNotes').innerHTML = staalNotesHTML;
+
+        // Spelling New notes
+        let spellingNewNotesHTML = spellingNewNotes.length > 0
+            ? spellingNewNotes.map(n => `<div class="note-item"><strong>${n.date}:</strong> ${n.note}</div>`).join('')
+            : '<p>No progress notes yet.</p>';
+        document.getElementById('spellingNewNotes').innerHTML = spellingNewNotesHTML;
+
+        // Spelling Review notes
+        let spellingReviewNotesHTML = spellingReviewNotes.length > 0
+            ? spellingReviewNotes.map(n => `<div class="note-item"><strong>${n.date}:</strong> ${n.note}</div>`).join('')
+            : '<p>No progress notes yet.</p>';
+        document.getElementById('spellingReviewNotes').innerHTML = spellingReviewNotesHTML;
 
         // Update Math progress
         const mathRate = mathStats.total > 0 ? Math.round(mathStats.practice * 100 / mathStats.total) : 0;
@@ -613,11 +658,11 @@ class ScheduleApp {
         }
 
         // Netherlands
-        tasks.push(`<li class="${dayData.netherlands.reading ? 'completed' : ''}">Nederlands: 15 min reading ${dayData.netherlands.reading ? '✓' : '✗'}</li>`);
-        tasks.push(`<li class="${dayData.netherlands.nieuwsbegrip ? 'completed' : ''}">Nederlands: Nieuwsbegrip ${dayData.netherlands.nieuwsbegrip ? '✓' : '✗'}</li>`);
+        tasks.push(`<li class="${dayData.netherlands.reading ? 'completed' : ''}">Nederlands: 15 min reading ${dayData.netherlands.reading ? '✓' : '✗'}${dayData.netherlands['reading-progress'] ? ' (' + dayData.netherlands['reading-progress'] + ')' : ''}</li>`);
+        tasks.push(`<li class="${dayData.netherlands.nieuwsbegrip ? 'completed' : ''}">Nederlands: Nieuwsbegrip ${dayData.netherlands.nieuwsbegrip ? '✓' : '✗'}${dayData.netherlands['nieuwsbegrip-progress'] ? ' (' + dayData.netherlands['nieuwsbegrip-progress'] + ')' : ''}</li>`);
         tasks.push(`<li class="${dayData.netherlands.staal ? 'completed' : ''}">Nederlands: Staal ${dayData.netherlands.staal ? '✓' : '✗'}${dayData.netherlands['staal-progress'] ? ' (' + dayData.netherlands['staal-progress'] + ')' : ''}</li>`);
-        tasks.push(`<li class="${dayData.netherlands['spelling-new'] ? 'completed' : ''}">Nederlands: Spelling (New) ${dayData.netherlands['spelling-new'] ? '✓' : '✗'}</li>`);
-        tasks.push(`<li class="${dayData.netherlands['spelling-review'] ? 'completed' : ''}">Nederlands: Spelling (Review) ${dayData.netherlands['spelling-review'] ? '✓' : '✗'}</li>`);
+        tasks.push(`<li class="${dayData.netherlands['spelling-new'] ? 'completed' : ''}">Nederlands: Spelling (New) ${dayData.netherlands['spelling-new'] ? '✓' : '✗'}${dayData.netherlands['spelling-new-progress'] ? ' (' + dayData.netherlands['spelling-new-progress'] + ')' : ''}</li>`);
+        tasks.push(`<li class="${dayData.netherlands['spelling-review'] ? 'completed' : ''}">Nederlands: Spelling (Review) ${dayData.netherlands['spelling-review'] ? '✓' : '✗'}${dayData.netherlands['spelling-review-progress'] ? ' (' + dayData.netherlands['spelling-review-progress'] + ')' : ''}</li>`);
 
         // Math
         tasks.push(`<li class="${dayData.math.practice ? 'completed' : ''}">Math: Practice ${dayData.math.practice ? '✓' : '✗'}${dayData.math['math-progress'] ? ' (' + dayData.math['math-progress'] + ')' : ''}</li>`);

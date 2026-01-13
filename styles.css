@@ -151,6 +151,7 @@ header h1 {
     background: var(--bg-light);
     border-radius: 10px;
     transition: all 0.2s ease;
+    flex-wrap: wrap;
 }
 
 .task-item:hover {
@@ -178,6 +179,7 @@ header h1 {
 
 .progress-input {
     flex: 1;
+    min-width: 200px;
     padding: 8px 12px;
     border: 2px solid var(--border-color);
     border-radius: 8px;

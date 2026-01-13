@@ -52,10 +52,12 @@
                     <div class="task-item">
                         <input type="checkbox" id="dutch-reading" data-subject="netherlands" data-task="reading">
                         <label for="dutch-reading">15 minutes reading</label>
+                        <input type="text" class="progress-input" id="reading-progress" placeholder="e.g., Book name, page" data-subject="netherlands" data-task="reading-progress">
                     </div>
                     <div class="task-item">
                         <input type="checkbox" id="dutch-nieuwsbegrip" data-subject="netherlands" data-task="nieuwsbegrip">
                         <label for="dutch-nieuwsbegrip">Nieuwsbegrip</label>
+                        <input type="text" class="progress-input" id="nieuwsbegrip-progress" placeholder="e.g., Les1, Exercise 2" data-subject="netherlands" data-task="nieuwsbegrip-progress">
                         <span class="note">📝 (Confirm daily amount with parent)</span>
                     </div>
                     <div class="task-item">
@@ -66,10 +68,12 @@
                     <div class="task-item">
                         <input type="checkbox" id="dutch-spelling-new" data-subject="netherlands" data-task="spelling-new">
                         <label for="dutch-spelling-new">Taaljacht Spelling - New (Blue)</label>
+                        <input type="text" class="progress-input" id="spelling-new-progress" placeholder="e.g., Unit 5" data-subject="netherlands" data-task="spelling-new-progress">
                     </div>
                     <div class="task-item">
                         <input type="checkbox" id="dutch-spelling-review" data-subject="netherlands" data-task="spelling-review">
                         <label for="dutch-spelling-review">Taaljacht Spelling - Review (Yellow)</label>
+                        <input type="text" class="progress-input" id="spelling-review-progress" placeholder="e.g., Unit 3" data-subject="netherlands" data-task="spelling-review-progress">
                     </div>
                 </div>
             </section>
@@ -141,8 +145,24 @@
                     <h3>Nederlands</h3>
                     <div id="netherlandsProgress"></div>
                     <div class="special-notes">
-                        <h4>Staal Progress Notes:</h4>
+                        <h4>📖 Reading Progress:</h4>
+                        <div id="readingNotes"></div>
+                    </div>
+                    <div class="special-notes">
+                        <h4>📰 Nieuwsbegrip Progress:</h4>
+                        <div id="nieuwsbegripNotes"></div>
+                    </div>
+                    <div class="special-notes">
+                        <h4>📝 Staal Progress:</h4>
                         <div id="staalNotes"></div>
+                    </div>
+                    <div class="special-notes">
+                        <h4>🔵 Spelling New (Blue) Progress:</h4>
+                        <div id="spellingNewNotes"></div>
+                    </div>
+                    <div class="special-notes">
+                        <h4>🟡 Spelling Review (Yellow) Progress:</h4>
+                        <div id="spellingReviewNotes"></div>
                     </div>
                 </div>
 

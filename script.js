@@ -64,11 +64,40 @@ class ScheduleApp {
         return allData;
     }
 
+    // Password Management
+    getPassword() {
+        return localStorage.getItem('rio_parent_password') || 'parent123';
+    }
+
+    setPassword(newPassword) {
+        localStorage.setItem('rio_parent_password', newPassword);
+    }
+
+    showPasswordModal() {
+        const modal = document.getElementById('passwordModal');
+        const input = document.getElementById('passwordInput');
+        const error = document.getElementById('passwordError');
+
+        modal.classList.add('active');
+        input.value = '';
+        error.textContent = '';
+        input.focus();
+    }
+
+    hidePasswordModal() {
+        const modal = document.getElementById('passwordModal');
+        modal.classList.remove('active');
+    }
+
+    verifyPassword(password) {
+        return password === this.getPassword();
+    }
+
     // Event Listeners
     setupEventListeners() {
         // Mode toggle
         document.getElementById('childModeBtn').addEventListener('click', () => this.switchView('child'));
-        document.getElementById('parentModeBtn').addEventListener('click', () => this.switchView('parent'));
+        document.getElementById('parentModeBtn').addEventListener('click', () => this.requestParentView());
 
         // Task checkboxes
         document.querySelectorAll('input[type="checkbox"][data-subject]').forEach(checkbox => {
@@ -84,6 +113,78 @@ class ScheduleApp {
         document.getElementById('resetTodayBtn').addEventListener('click', () => this.resetToday());
         document.getElementById('clearAllBtn').addEventListener('click', () => this.clearAllData());
         document.getElementById('dateFilter').addEventListener('change', (e) => this.filterByDate(e.target.value));
+        document.getElementById('viewAllDaysBtn').addEventListener('click', () => this.viewAllDays());
+
+        // Password modal
+        document.getElementById('submitPasswordBtn').addEventListener('click', () => this.handlePasswordSubmit());
+        document.getElementById('cancelPasswordBtn').addEventListener('click', () => this.hidePasswordModal());
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.handlePasswordSubmit();
+        });
+
+        // Password change
+        document.getElementById('changePasswordBtn').addEventListener('click', () => this.handlePasswordChange());
+    }
+
+    requestParentView() {
+        this.showPasswordModal();
+    }
+
+    handlePasswordSubmit() {
+        const input = document.getElementById('passwordInput');
+        const error = document.getElementById('passwordError');
+
+        if (this.verifyPassword(input.value)) {
+            this.hidePasswordModal();
+            this.switchView('parent');
+        } else {
+            error.textContent = '❌ Incorrect password. Please try again.';
+            input.value = '';
+            input.focus();
+        }
+    }
+
+    handlePasswordChange() {
+        const currentPassword = document.getElementById('currentPassword').value;
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const message = document.getElementById('passwordMessage');
+
+        message.className = 'password-message';
+        message.textContent = '';
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            message.className = 'password-message error';
+            message.textContent = '❌ Please fill in all fields.';
+            return;
+        }
+
+        if (!this.verifyPassword(currentPassword)) {
+            message.className = 'password-message error';
+            message.textContent = '❌ Current password is incorrect.';
+            return;
+        }
+
+        if (newPassword.length < 6) {
+            message.className = 'password-message error';
+            message.textContent = '❌ New password must be at least 6 characters long.';
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            message.className = 'password-message error';
+            message.textContent = '❌ New passwords do not match.';
+            return;
+        }
+
+        this.setPassword(newPassword);
+        message.className = 'password-message success';
+        message.textContent = '✅ Password changed successfully!';
+
+        // Clear fields
+        document.getElementById('currentPassword').value = '';
+        document.getElementById('newPassword').value = '';
+        document.getElementById('confirmPassword').value = '';
     }
 
     // View Management
@@ -487,6 +588,13 @@ class ScheduleApp {
                 </div>
             `;
         }
+    }
+
+    viewAllDays() {
+        // Clear the date filter
+        document.getElementById('dateFilter').value = '';
+        // Refresh the daily progress to show all 7 days
+        this.updateDailyProgress();
     }
 
     generateTaskList(dayData) {

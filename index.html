@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rio's Learning Schedule</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+        <button id="childModeBtn" class="active">👦 Child View</button>
+        <button id="parentModeBtn">👨‍👩‍👦 Parent View</button>
+    </div>
+
+    <!-- Child View -->
+    <div id="childView" class="view active">
+        <header>
+            <h1>🌟 Rio's Daily Tasks</h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <div class="container">
+            <!-- Chinese Section -->
+            <section class="subject-card">
+                <h2>🇨🇳 Chinese</h2>
+                <div class="task-list" id="chineseTasks">
+                    <div class="task-item">
+                        <input type="checkbox" id="chinese-words" data-subject="chinese" data-task="words">
+                        <label for="chinese-words">Learn 5 new words</label>
+                    </div>
+                    <div class="task-item weekend-only" style="display: none;">
+                        <input type="checkbox" id="chinese-reading1" data-subject="chinese" data-task="reading1">
+                        <label for="chinese-reading1">Reading Task 1</label>
+                    </div>
+                    <div class="task-item weekend-only" style="display: none;">
+                        <input type="checkbox" id="chinese-reading2" data-subject="chinese" data-task="reading2">
+                        <label for="chinese-reading2">Reading Task 2</label>
+                    </div>
+                    <div class="task-item sunday-only" style="display: none;">
+                        <input type="checkbox" id="chinese-test" data-subject="chinese" data-task="test">
+                        <label for="chinese-test">Weekly Test</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Netherlands Section -->
+            <section class="subject-card">
+                <h2>🇳🇱 Nederlands</h2>
+                <div class="task-list" id="netherlandsTasks">
+                    <div class="task-item">
+                        <input type="checkbox" id="dutch-reading" data-subject="netherlands" data-task="reading">
+                        <label for="dutch-reading">15 minutes reading</label>
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox" id="dutch-nieuwsbegrip" data-subject="netherlands" data-task="nieuwsbegrip">
+                        <label for="dutch-nieuwsbegrip">Nieuwsbegrip</label>
+                        <span class="note">📝 (Confirm daily amount with parent)</span>
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox" id="dutch-staal" data-subject="netherlands" data-task="staal">
+                        <label for="dutch-staal">Staal - One practice</label>
+                        <input type="text" class="progress-input" id="staal-progress" placeholder="e.g., Les1 -1" data-subject="netherlands" data-task="staal-progress">
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox" id="dutch-spelling-new" data-subject="netherlands" data-task="spelling-new">
+                        <label for="dutch-spelling-new">Taaljacht Spelling - New (Blue)</label>
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox" id="dutch-spelling-review" data-subject="netherlands" data-task="spelling-review">
+                        <label for="dutch-spelling-review">Taaljacht Spelling - Review (Yellow)</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Math Section -->
+            <section class="subject-card">
+                <h2>🔢 Math</h2>
+                <div class="task-list" id="mathTasks">
+                    <div class="task-item">
+                        <input type="checkbox" id="math-practice" data-subject="math" data-task="practice">
+                        <label for="math-practice">One practice (do until full)</label>
+                    </div>
+                    <div class="task-item">
+                        <label>Progress Notes:</label>
+                        <input type="text" class="progress-input" id="math-progress" placeholder="Track your progress" data-subject="math" data-task="math-progress">
+                    </div>
+                </div>
+                <div class="note">💡 When finished, ask Inge for more exercises</div>
+            </section>
+
+            <div class="completion-message" id="completionMessage" style="display: none;">
+                <h3>🎉 Great job, Rio! All tasks completed!</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parent View -->
+    <div id="parentView" class="view">
+        <header>
+            <h1>📊 Rio's Progress Dashboard</h1>
+            <div class="controls">
+                <button id="resetTodayBtn" class="btn-secondary">Reset Today</button>
+                <button id="clearAllBtn" class="btn-danger">Clear All Data</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Summary Stats -->
+            <section class="stats-card">
+                <h2>📈 Weekly Summary</h2>
+                <div class="stats-grid" id="weeklyStats">
+                    <!-- Stats will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Daily Progress -->
+            <section class="progress-card">
+                <h2>📅 Daily Progress (Last 7 Days)</h2>
+                <div class="date-selector">
+                    <label for="dateFilter">View Date:</label>
+                    <input type="date" id="dateFilter">
+                </div>
+                <div id="dailyProgress">
+                    <!-- Daily progress will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Subject Breakdown -->
+            <section class="subject-breakdown">
+                <h2>📚 Subject Details</h2>
+
+                <div class="subject-detail">
+                    <h3>Chinese</h3>
+                    <div id="chineseProgress"></div>
+                </div>
+
+                <div class="subject-detail">
+                    <h3>Nederlands</h3>
+                    <div id="netherlandsProgress"></div>
+                    <div class="special-notes">
+                        <h4>Staal Progress Notes:</h4>
+                        <div id="staalNotes"></div>
+                    </div>
+                </div>
+
+                <div class="subject-detail">
+                    <h3>Math</h3>
+                    <div id="mathProgress"></div>
+                    <div class="special-notes">
+                        <h4>Math Progress Notes:</h4>
+                        <div id="mathNotes"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
